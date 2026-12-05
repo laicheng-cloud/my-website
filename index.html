@@ -1,1 +1,359 @@
-<h1>我的个人主页</h1>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的个人主页</title>
+  <style>
+    /* ========== 基础与变量 ========== */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 14px rgba(37, 99, 235, 0.10);
+      --shadow-hover: 0 12px 28px rgba(37, 99, 235, 0.18);
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ========== 顶部导航栏 ========== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* 复选框：仅用于纯 CSS 控制折叠，移动端隐藏 */
+    #nav-toggle {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ========== Hero 首屏 ========== */
+    .hero {
+      padding: 80px 0;
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+    }
+
+    /* 占位头像 */
+    .avatar {
+      flex-shrink: 0;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, #60a5fa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-text h1 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    /* ========== 作品卡片 ========== */
+    .works {
+      padding: 40px 0 80px;
+    }
+
+    .works h2 {
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 40px;
+      color: var(--text);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-thumb {
+      height: 140px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-light) 0%, #bfdbfe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* ========== 底部版权 ========== */
+    .footer {
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ========== 响应式：手机屏幕 ========== */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      /* 默认隐藏折叠菜单 */
+      .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        display: none;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 6%;
+        border-bottom: none;
+      }
+
+      /* 勾选复选框后展开菜单 */
+      #nav-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      /* 汉堡图标动画（可选） */
+      #nav-toggle:checked ~ .hamburger span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      #nav-toggle:checked ~ .hamburger span:nth-child(2) {
+        opacity: 0;
+      }
+      #nav-toggle:checked ~ .hamburger span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      /* Hero 改为上下排列 */
+      .hero .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero-text p {
+        margin: 0 auto;
+      }
+
+      /* 卡片竖排 */
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 导航栏 ===== -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#home" class="logo">MyHome</a>
+
+      <input type="checkbox" id="nav-toggle" />
+      <label for="nav-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="#home">首页</a></li>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#works">我的作品</a></li>
+        <li><a href="#contact">联系我</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===== Hero 首屏 ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="avatar">头像</div>
+      <div class="hero-text" id="about">
+        <h1>你好，我是 <span>你的名字</span></h1>
+        <p>
+          这里是一段自我介绍的占位文字。我是一名热爱设计与开发的前端工程师，
+          专注于构建简洁、现代且易用的网页界面。喜欢把想法变成实实在在的产品，
+          不断学习新技术，探索更好的用户体验。你可以在这里了解我的背景、
+          浏览我的作品，也欢迎随时通过下方联系方式与我交流。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 作品卡片 ===== -->
+  <section class="works" id="works">
+    <div class="container">
+      <h2>我的作品</h2>
+      <div class="works-grid">
+        <div class="card">
+          <div class="card-thumb">作品一</div>
+          <h3>项目名称一</h3>
+          <p>这里是作品描述占位文字，简要介绍项目背景、使用的技术栈以及你负责的主要工作。</p>
+        </div>
+        <div class="card">
+          <div class="card-thumb">作品二</div>
+          <h3>项目名称二</h3>
+          <p>这里是作品描述占位文字，简要介绍项目背景、使用的技术栈以及你负责的主要工作。</p>
+        </div>
+        <div class="card">
+          <div class="card-thumb">作品三</div>
+          <h3>项目名称三</h3>
+          <p>这里是作品描述占位文字，简要介绍项目背景、使用的技术栈以及你负责的主要工作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 底部版权 ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <p>© 2026 你的名字 · 版权所有 | 联系方式：your@email.com</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
