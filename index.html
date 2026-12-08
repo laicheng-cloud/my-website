@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>的个人主页</title>
+  <title>我的个人主页</title>
   <style>
     /* ========== 基础与变量 ========== */
     :root {
@@ -66,7 +66,6 @@
       text-decoration: none;
     }
 
-    /* 复选框：仅用于纯 CSS 控制折叠，移动端隐藏 */
     #nav-toggle {
       display: none;
     }
@@ -122,19 +121,13 @@
       gap: 56px;
     }
 
-    /* 占位头像 */
+    /* 头像图片 */
     .avatar {
       flex-shrink: 0;
       width: 200px;
       height: 200px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary) 0%, #60a5fa 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 2.2rem;
-      font-weight: 700;
+      object-fit: cover;
       box-shadow: var(--shadow);
     }
 
@@ -225,7 +218,6 @@
         display: flex;
       }
 
-      /* 默认隐藏折叠菜单 */
       .nav-links {
         position: absolute;
         top: 64px;
@@ -250,12 +242,10 @@
         border-bottom: none;
       }
 
-      /* 勾选复选框后展开菜单 */
       #nav-toggle:checked ~ .nav-links {
         display: flex;
       }
 
-      /* 汉堡图标动画（可选） */
       #nav-toggle:checked ~ .hamburger span:nth-child(1) {
         transform: translateY(8px) rotate(45deg);
       }
@@ -266,7 +256,6 @@
         transform: translateY(-8px) rotate(-45deg);
       }
 
-      /* Hero 改为上下排列 */
       .hero .container {
         flex-direction: column;
         text-align: center;
@@ -277,7 +266,6 @@
         margin: 0 auto;
       }
 
-      /* 卡片竖排 */
       .works-grid {
         grid-template-columns: 1fr;
       }
@@ -285,11 +273,6 @@
   </style>
 </head>
 <body>
-
-    
-    
-
-
 
   <!-- ===== 导航栏 ===== -->
   <header class="navbar">
@@ -315,7 +298,7 @@
   <!-- ===== Hero 首屏 ===== -->
   <section class="hero" id="home">
     <div class="container">
-      <div class="avatar">头像</div>
+      <img class="avatar" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Felix" alt="头像" style="width:200px;border-radius:50%;" />
       <div class="hero-text" id="about">
         <h1>你好，我是 <span>赖诚</span></h1>
         <p>
@@ -352,7 +335,7 @@
   <!-- ===== 底部版权 ===== -->
   <footer class="footer" id="contact">
     <div class="container">
-      <p>© 2026 你的名字 · 版权所有 | 联系方式：your@email.com</p>
+      <p>© 2026 赖诚 · 版权所有 | 联系方式：3650772783@qq.com</p>
     </div>
   </footer>
 
